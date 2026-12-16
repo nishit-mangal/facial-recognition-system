@@ -23,7 +23,8 @@
 	},
 	"homepage": "https://github.com/nishit-mangal/facial-recognition-system#readme",
 	"dependencies": {
-		"express": "^5.3.0"
+		"express": "^5.3.0",
+		"joi": "^18.3.2"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
