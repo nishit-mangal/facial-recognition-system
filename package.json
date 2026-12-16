@@ -1,38 +1,38 @@
 {
-  "name": "facial-recognition-system",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "lint": "eslint .",
-    "format": "prettier --write ."
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nishit-mangal/facial-recognition-system.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/nishit-mangal/facial-recognition-system/issues"
-  },
-  "homepage": "https://github.com/nishit-mangal/facial-recognition-system#readme",
-  "dependencies": {
-    "express": "^5.3.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "prettier": "^3.10.3",
-    "tsx": "^4.23.16",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
-  }
+	"name": "facial-recognition-system",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev": "node --env-file=.env --import tsx --watch src/index.ts",
+		"build": "tsc",
+		"start": "node --env-file=.env dist/index.js",
+		"lint": "eslint src",
+		"format": "prettier --write ."
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nishit-mangal/facial-recognition-system.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/nishit-mangal/facial-recognition-system/issues"
+	},
+	"homepage": "https://github.com/nishit-mangal/facial-recognition-system#readme",
+	"dependencies": {
+		"express": "^5.3.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/express": "^5.0.6",
+		"@types/node": "^26.6.12",
+		"eslint": "^10.17.0",
+		"prettier": "^3.10.3",
+		"tsx": "^4.23.16",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.76.0"
+	}
 }
