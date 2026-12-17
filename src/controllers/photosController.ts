@@ -3,7 +3,7 @@ import { APIError } from "../classes/error.js";
 import { scanPhotosLogic } from "../services/photosServices.js";
 
 export const scanPhotos = async (req: any, res: any) => {
-	let response = {
+	const response = {
 		isSuccess: false,
 		message: "Internal Server Error",
 		data: null as any

@@ -1,6 +1,8 @@
 import express from "express";
 import { photosRouter } from "./routers/photosRouter.js";
+import { initializeFaceApi } from "./services/faceService.js";
 
+await initializeFaceApi();
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json());

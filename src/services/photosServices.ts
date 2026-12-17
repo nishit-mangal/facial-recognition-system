@@ -2,7 +2,13 @@ import path from "path";
 import fs from "node:fs/promises";
 import { APIError } from "../classes/error.js";
 import { scanDirectory } from "../utils/photosUtils.js";
-import type { IPhoto, IScanResult } from "../interfaces/photosInterfaces.js";
+import type {
+	DetectedFace,
+	IPhoto,
+	IScanResult
+} from "../interfaces/photosInterfaces.js";
+import { loadImage, createCanvas } from "canvas";
+import { faceapi } from "./faceService.js";
 
 export const scanPhotosLogic = async (folderPath: string) => {
 	try {
@@ -21,4 +27,42 @@ export const scanPhotosLogic = async (folderPath: string) => {
 		console.error("Error in fn::scanPhotosLogic:", err.message ?? err);
 		return null;
 	}
+};
+
+export const detectFacesInImage = async (
+	imagePath: string
+): Promise<DetectedFace[]> => {
+	// Load the image from disk.
+	const image = await loadImage(imagePath);
+
+	// Convert the image into a Canvas instance.
+	const canvas = createCanvas(image.width, image.height);
+	const context = canvas.getContext("2d");
+
+	context.drawImage(image, 0, 0);
+
+	// Detect faces and generate their descriptors.
+	const results = await faceapi
+		.detectAllFaces(
+			canvas as unknown as HTMLCanvasElement,
+			new faceapi.TinyFaceDetectorOptions({
+				inputSize: 416,
+				scoreThreshold: 0.5
+			})
+		)
+		.withFaceLandmarks()
+		.withFaceDescriptors();
+
+	return results.map((result: any) => ({
+		detection: {
+			score: result.detection.score,
+			box: {
+				x: result.detection.box.x,
+				y: result.detection.box.y,
+				width: result.detection.box.width,
+				height: result.detection.box.height
+			}
+		},
+		descriptor: Array.from(result.descriptor as Float32Array)
+	}));
 };
