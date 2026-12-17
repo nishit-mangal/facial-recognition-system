@@ -1,6 +1,9 @@
 import path from "path";
 import fs from "node:fs/promises";
-import type { IPhoto } from "../interfaces/photosInterfaces.js";
+import type {
+	IPhoto,
+	IPhotoWithFaces
+} from "../interfaces/photosInterfaces.js";
 import { SUPPORTED_EXTENSIONS } from "../constants/photosConstants.js";
 
 export const scanDirectory = async (

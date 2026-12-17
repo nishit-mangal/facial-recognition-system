@@ -3,8 +3,9 @@ import fs from "node:fs/promises";
 import { APIError } from "../classes/error.js";
 import { scanDirectory } from "../utils/photosUtils.js";
 import type {
-	DetectedFace,
+	IDetectedFace,
 	IPhoto,
+	IPhotoWithFaces,
 	IScanResult
 } from "../interfaces/photosInterfaces.js";
 import { loadImage, createCanvas } from "canvas";
@@ -18,9 +19,38 @@ export const scanPhotosLogic = async (folderPath: string) => {
 			throw new APIError("The supplied path is not a directory", 500);
 
 		const photosScanned: IPhoto[] = await scanDirectory(resolvedPath);
+
+		const photosWithFaces: IPhotoWithFaces[] = await Promise.all(
+			photosScanned.map(async (photo) => {
+				try {
+					const faces = await detectFacesInImage(photo.filePath);
+
+					return {
+						...photo,
+						faces
+					};
+				} catch (error: any) {
+					console.error(`Failed to process ${photo.filePath}:`, error.message);
+
+					return {
+						...photo,
+						faces: [],
+						processingError: error.message ?? "Image processing failed"
+					};
+				}
+			})
+		);
 		const result: IScanResult = {
 			totalPhotos: photosScanned.length,
-			photos: photosScanned
+			processedPhotos: photosWithFaces.filter((photo) => !photo.processingError)
+				.length,
+			failedPhotos: photosWithFaces.filter((photo) => !!photo.processingError)
+				.length,
+			totalFacesDetected: photosWithFaces.reduce(
+				(total, photo) => total + photo.faces.length,
+				0
+			),
+			photos: photosWithFaces
 		};
 		return result;
 	} catch (err: any) {
@@ -31,7 +61,8 @@ export const scanPhotosLogic = async (folderPath: string) => {
 
 export const detectFacesInImage = async (
 	imagePath: string
-): Promise<DetectedFace[]> => {
+): Promise<IDetectedFace[]> => {
+	console.log("Processing image with path:", imagePath);
 	// Load the image from disk.
 	const image = await loadImage(imagePath);
 

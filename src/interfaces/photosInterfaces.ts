@@ -2,11 +2,18 @@ export interface IPhoto {
 	fileName: string;
 	filePath: string;
 }
+export interface IPhotoWithFaces extends IPhoto {
+	faces: IDetectedFace[];
+	processingError?: string;
+}
 export interface IScanResult {
 	totalPhotos: number;
-	photos: IPhoto[];
+	processedPhotos: number;
+	failedPhotos: number;
+	totalFacesDetected: number;
+	photos: IPhotoWithFaces[];
 }
-export interface DetectedFace {
+export interface IDetectedFace {
 	detection: {
 		score: number;
 		box: {
